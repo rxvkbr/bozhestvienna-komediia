@@ -1,6 +1,6 @@
 /* Офлайн для читалки. Книга (book.json) і сама сторінка спершу беруться з мережі, щоб нова сцена з'являлась одразу,
    а без мережі — з кешу. Вертеп і бал лежать у кеші й оновлюються при наступному візиті. */
-var CACHE = "komediia-v1";
+var CACHE = "komediia-v2";
 var CORE = ["./", "index.html", "book.json", "vendor/vertep.js", "vendor/bal.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
