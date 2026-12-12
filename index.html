@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0d14">
+<title>Божествєнна комедія українського народу</title>
+<meta name="description" content="Ксав'є Фьодорович Бриченко. Божествєнна комедія українського народу з deus ex machina нідерландського народу. Окрема читалка: сюжетними гілками, з вертепом і мапою, без інтернету після першого відкриття.">
+<meta property="og:title" content="Божествєнна комедія українського народу">
+<meta property="og:description" content="Пекло з колами ЦНАПу, Чистилище на горі Ягодин, Рай на сім метрів нижче рівня моря. І лицар, що вирішує, шо і за чим.">
+<meta property="og:type" content="book">
+<link rel="alternate" type="application/rss+xml" title="Божествєнна комедія: нові сцени" href="komediia.xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="vendor/bal.js"></script>
+<script src="vendor/vertep.js"></script>
+<style>
+:root{--bg:#0f0d14;--panel:#191524;--edge:#332a46;--ivory:#efe6d2;--dim:#a99c87;--gold:#e8c46a;--coral:#ff7a5c;--blue:#7fa8ff;--fs:19px;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#272040 0,var(--bg) 55%) fixed;color:var(--ivory);font:var(--fs)/1.65 "Iowan Old Style","PT Serif",Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+a{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#0f0d14e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff0d}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);background:var(--panel);border-radius:999px;padding:6px 12px;color:var(--ivory);text-decoration:none;font:13px/1.2 ui-monospace,"SF Mono",Menlo,monospace;white-space:nowrap}
+.top .now{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font:13px ui-monospace,"SF Mono",Menlo,monospace;color:var(--dim)}
+.prog{position:fixed;left:0;top:0;height:3px;z-index:6;background:linear-gradient(90deg,var(--gold),var(--coral));width:0;transition:width .15s}
+main{max-width:680px;margin:0 auto;padding:18px 20px calc(60px + env(safe-area-inset-bottom))}
+.cover{text-align:center;padding:26px 0 6px}
+.cover .kick{font:12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.cover h1{font-weight:700;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:14px 0 8px}
+.cover .sub{font-style:italic;color:var(--dim);margin:0}
+.cover .au{margin-top:16px;font-size:.92em}
+.cover .bike{font-size:30px;margin-top:10px}
+.off{display:inline-block;margin-top:12px;font:12px ui-monospace,monospace;color:var(--dim);border:1px dashed var(--edge);border-radius:999px;padding:4px 10px}
+h2.sect{font:12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:34px 0 10px;font-weight:400}
+.branches{display:grid;gap:12px}
+.br{display:block;width:100%;text-align:left;border:1px solid var(--edge);background:linear-gradient(160deg,#211b30,#16121f);border-radius:18px;padding:16px 18px;color:inherit;text-decoration:none;position:relative}
+.br:hover,.br:focus-visible{border-color:var(--gold);outline:none}
+.br small{font:11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.br b{display:block;font-size:1.3em;margin:4px 0 2px}
+.br p{margin:0;color:var(--dim);font-size:.86em;line-height:1.45}
+.br .meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font:12px ui-monospace,monospace;color:var(--dim)}
+.br .bar{height:4px;border-radius:4px;background:#ffffff12;margin-top:6px;overflow:hidden}.br .bar i{display:block;height:100%;background:var(--gold)}
+.new{color:var(--coral);font:11px ui-monospace,monospace;letter-spacing:.06em;white-space:nowrap}
+.cont{margin-top:16px;display:flex;justify-content:center}
+.cta{border:0;border-radius:999px;background:var(--gold);color:#1a1408;font:600 15px ui-monospace,monospace;padding:12px 20px;text-decoration:none}
+.extra{display:flex;flex-wrap:wrap;gap:8px}
+.toc{list-style:none;padding:0;margin:8px 0 0}
+.toc li{border-top:1px solid #ffffff0f}
+.toc a{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;text-decoration:none;color:var(--ivory)}
+.toc .st{font:12px ui-monospace,monospace;color:var(--dim);white-space:nowrap}
+.toc .done .st{color:var(--gold)}
+.chap .kick{font:12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:10px}
+.chap h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:6px 0 22px}
+.verse p{white-space:pre-line;margin:0 0 1.1em}
+.verse .solo{text-align:center;font-style:italic;font-size:1.15em;margin:1.4em 0}
+.hush{text-align:center;color:var(--dim);font-style:italic}
+.dir{font-style:italic;color:var(--dim);margin:1em 0}
+.role{font:600 13px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:1.3em 0 .2em}
+.role i{text-transform:none;letter-spacing:0;font:italic 14px Georgia,serif;color:var(--dim)}
+.line{white-space:pre-line;margin:0 0 .6em}
+.pr{white-space:pre-line;margin:0 0 1em}
+h3.sub{font:600 13px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:2em 0 .8em}
+blockquote.chorus{white-space:pre-line;margin:1.2em 0;padding:.6em 1em;border-left:3px solid var(--coral);font-style:italic;color:#f3dcc0}
+blockquote.chorus i{color:var(--dim);font-size:.9em}
+details.perf{margin-top:2em;border:1px solid var(--edge);border-radius:14px;padding:4px 14px}
+details.perf summary{cursor:pointer;padding:10px 0;color:var(--gold);font:13px ui-monospace,monospace}
+.cast{padding-left:1.1em;color:var(--dim);font-size:.9em}.cast b{color:var(--ivory);font-weight:600}
+.curtain{text-align:center;font:600 14px ui-monospace,monospace;letter-spacing:.5em;color:var(--coral);margin-top:1.6em}
+.fn{font-size:.82em;color:var(--dim);border-top:1px solid #ffffff1a;margin-top:2em;padding-top:.8em}
+.tbc{text-align:center;margin:40px 0 10px;padding:22px;border:1px dashed var(--edge);border-radius:18px;color:var(--dim)}
+.tbc b{display:block;color:var(--ivory);font-size:1.2em;margin-bottom:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:34px}
+.nav a,.nav span{flex:1;border:1px solid var(--edge);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ivory);font-size:.85em;line-height:1.3}
+.nav a small{display:block;font:11px ui-monospace,monospace;color:var(--dim);letter-spacing:.08em}
+.nav .nx{text-align:right}.nav span{border-style:dashed;color:var(--dim)}
+dl.people dt{font-weight:700;margin-top:14px}dl.people dd{margin:2px 0 0;color:var(--dim)}
+.note{font:12px ui-monospace,monospace;color:var(--coral)}
+.end{text-align:center;font-size:.8em;color:var(--dim);margin-top:44px}
+.fs{display:flex;gap:4px}.fs button{border:1px solid var(--edge);background:var(--panel);border-radius:10px;width:34px;height:30px;font:13px ui-monospace,monospace}
+.follow{margin-top:12px;border:1px solid var(--edge);border-radius:16px;padding:12px 14px;background:var(--panel);font-size:.86em;line-height:1.45}
+.follow p{margin:0 0 8px}.follow .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.follow .rss{font:12px ui-monospace,"SF Mono",Menlo,monospace;color:var(--gold);word-break:break-all}.follow .st{font:12px ui-monospace,monospace;color:var(--dim)}
+.mapnote{text-align:center;font:12px ui-monospace,monospace;color:var(--dim);margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.prog{transition:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="top">
+  <a class="pill" id="back" href="https://minvaibvet.pp.ua/komediia" target="_blank" rel="noopener">Вайбкет FM ↗</a>
+  <a class="pill" id="up" href="#" hidden>↑ зміст</a>
+  <span class="now" id="now">Безкінечна читалка</span>
+  <span class="fs"><button id="fsm" aria-label="Менший шрифт">A−</button><button id="fsp" aria-label="Більший шрифт">A+</button></span>
+</div>
+<main id="app" aria-live="polite"></main>
+
+<!--
+  Окрема читалка «Божествєнної комедії». Та сама книга, що й на сторінці комедії у застосунку Вайбкет FM.
+  ТЕКСТ — у book.json. Формат один для обох місць: це той самий об'єкт, що лежить у блоці
+  <script type="application/json" id="book"> файлу komediia.html у репозиторії minvaibvet.
+  Як додати сцену і як працює синхронізація — у README.md.
+  Прогрес і закладки лише в localStorage цього пристрою ("vv-komediia").
+-->
+<script>
+(function(){
+  "use strict";
+  /* Текст книги лежить у book.json, тому самому форматі, що й блок id="book" на сторінці комедії у Вайбкет FM. */
+  fetch("book.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(start,function(){
+    document.getElementById("app").innerHTML='<div class="chap"><h1>Книга не завантажилась</h1><p class="dir">Перевір інтернет і онови сторінку. Після першого відкриття читалка працює й без мережі.</p></div>';
+  });
+  function start(B){
+  var app=document.getElementById("app"),now=document.getElementById("now"),prog=document.getElementById("prog");
+  var KEY="vv-komediia",VV_APP="https://minvaibvet.pp.ua/komediia";
+  var st=(function(){var o=null;try{o=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}return o||{};})();
+  st.read=st.read||{};st.pos=st.pos||{};st.last=st.last||{};
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function br(id){for(var i=0;i<B.branches.length;i++)if(B.branches[i].id===id)return B.branches[i];return null;}
+  function key(b,c){return b.id+"/"+c.id;}
+  function doneIn(b){return b.chapters.filter(function(c){return st.read[key(b,c)];}).length;}
+  function nextIn(b){var l=st.last[b.id];if(l){for(var i=0;i<b.chapters.length;i++)if(b.chapters[i].id===l&&!st.read[key(b,b.chapters[i])])return b.chapters[i];}
+    for(var j=0;j<b.chapters.length;j++)if(!st.read[key(b,b.chapters[j])])return b.chapters[j];return l?(b.chapters.filter(function(c){return c.id===l;})[0]||b.chapters[0]):b.chapters[0];}
+
+  /* font size, kept on this device */
+  var fs=+(st.fs||19);function applyFs(){document.documentElement.style.setProperty("--fs",fs+"px");}applyFs();
+  document.getElementById("fsm").onclick=function(){fs=Math.max(15,fs-1);st.fs=fs;save();applyFs();};
+  document.getElementById("fsp").onclick=function(){fs=Math.min(26,fs+1);st.fs=fs;save();applyFs();};
+
+  function home(){
+    now.textContent="Безкінечна читалка";document.title=B.title;
+    var h='<section class="cover"><div class="kick">Вайбкет FM · Відділ великої літератури</div><h1>'+esc(B.title)+'</h1><p class="sub">'+esc(B.sub)+'</p>'+
+      '<div class="au">'+esc(B.author)+'<br><span style="color:var(--dim)">'+esc(B.series)+'</span></div><div class="bike" aria-hidden="true">🚲☂️</div>'+
+      '<div class="off">📴 читається без інтернету · прогрес лише на цьому пристрої</div></section>';
+    var lb=st.lastBranch&&br(st.lastBranch);
+    if(lb){var c=nextIn(lb);h+='<div class="cont"><a class="cta" href="#'+lb.id+'/'+c.id+'">Продовжити: '+esc(lb.title)+' · '+esc(c.title.split(".")[0])+' →</a></div>';}
+    if(window.VV_VERTEP){
+      var nb=lb||B.branches[0],nc=nextIn(nb);
+      h+='<div class="vt-map" id="mapa">'+VV_VERTEP.map(B,function(b,c){var r=!!st.read[key(b,c)];return {read:r,fresh:!!c.new&&!r,next:b===nb&&c===nc};})+'</div>'+
+        '<p class="mapnote">'+(B.krapka?'автор поставив останню крапку':'нова сцена з\'являється на мапі новою точкою')+'</p>';
+    }
+    h+='<h2 class="sect">Сюжетні гілки · читай будь-яку окремо</h2><div class="branches">';
+    B.branches.forEach(function(b){
+      var d=doneIn(b),n=b.chapters.length,fresh=b.chapters.some(function(c){return c.new&&!st.read[key(b,c)];});
+      h+='<a class="br" href="#'+b.id+'"><small>'+esc(b.kick)+(b.ongoing?' · пишеться наживо':'')+'</small>'+(fresh?' <span class="new">● нове</span>':'')+
+        '<b>'+esc(b.title)+'</b><p>'+esc(b.about)+'</p><div class="meta"><span>'+n+' '+(b.kind==="drama"?(n===1?"дія":"дії"):(n<5?"пісні":"пісень"))+'</span><span>'+(d===n?"прочитано ✓":d?"прочитано "+d+" з "+n:"ще не почато")+'</span></div>'+
+        '<div class="bar"><i style="width:'+(n?d/n*100:0)+'%"></i></div></a>';
+    });
+    h+='</div><h2 class="sect">Додатки</h2><div class="extra"><button class="pill" id="follow" aria-expanded="false" aria-controls="fpanel">🔔 Стежити за комедією</button><a class="pill" href="#osoby">🎭 Дійові особи</a><a class="pill" href="#kasting">🎬 Кастинг</a>'+
+      (Object.keys(st.read).length?'<button class="pill" id="reset">↺ почати все спочатку</button>':'')+'</div>'+
+      followPanel()+'<div class="end">'+esc(B.hush)+'<br>Данте, Котляревський і голландські дамби справжні, решта на совісті Мінвайбкету.</div>';
+    app.innerHTML=h;
+    var r=document.getElementById("reset");if(r)r.onclick=function(){if(confirmIn(r)){st.read={};st.pos={};st.last={};st.lastBranch=null;save();home();}};
+    wireFollow();
+  }
+
+  /* «Стежити за комедією»: free RSS for any feed reader, and notifications in the Вайбкет FM app */
+  var RSS=new URL("komediia.xml",location.href).href,SZ=window.VV_KOMEDIIA_STEZH;
+  function followPanel(){
+    var nat=SZ&&SZ.native();
+    return '<div class="follow" id="fpanel" hidden><p><b>RSS-стрічка.</b> Нова сцена приходить у будь-яку читалку стрічок, безкоштовно й без акаунта.</p>'+
+      '<div class="row"><span class="rss">'+RSS+'</span><button class="pill" id="rcopy">Копіювати адресу</button><a class="pill" href="'+RSS+'" target="_blank" rel="noopener">Відкрити ↗</a></div>'+
+      (nat?'<p><b>Сповіщення у Вайбкет FM.</b> Коли вийде нова сцена, телефон скаже про це, щойно застосунок її отримає.</p><div class="row"><button class="pill" id="ntog"></button><span class="st" id="nst"></span></div>'
+          :'<p><b>Сповіщення</b> про нову сцену приходять у застосунку <a href="'+VV_APP+'" target="_blank" rel="noopener">Вайбкет FM</a>: там у цьому ж місці є перемикач.</p>')+'</div>';
+  }
+  function wireFollow(){
+    var fb=document.getElementById("follow"),fp=document.getElementById("fpanel");if(!fb||!fp)return;
+    fb.onclick=function(){fp.hidden=!fp.hidden;fb.setAttribute("aria-expanded",String(!fp.hidden));};
+    var rc=document.getElementById("rcopy");
+    rc.onclick=function(){
+      function ok(){rc.textContent="Скопійовано ✓";setTimeout(function(){if(rc.isConnected)rc.textContent="Копіювати адресу";},2000);}
+      try{navigator.clipboard.writeText(RSS).then(ok,function(){rc.textContent=RSS;});}catch(e){rc.textContent=RSS;}
+    };
+    var nt=document.getElementById("ntog"),ns=document.getElementById("nst");if(!nt)return;
+    function paint(){nt.textContent=SZ.on()?"🔕 Вимкнути сповіщення":"🔔 Увімкнути сповіщення";ns.textContent=SZ.on()?"увімкнено":"";}
+    nt.onclick=function(){
+      if(SZ.on()){SZ.disable();paint();ns.textContent="вимкнено";return;}
+      SZ.enable(B).then(function(){paint();ns.textContent="увімкнено: чекаємо на нову сцену";})
+        .catch(function(e){ns.textContent=e&&e.message==="denied"?"Телефон не дозволив сповіщення. Увімкни їх для застосунку в налаштуваннях і натисни ще раз.":"Не вдалося ввімкнути. Спробуй ще раз.";});
+    };
+    paint();
+  }
+  function confirmIn(btn){if(btn.dataset.sure){return true;}btn.dataset.sure=1;btn.textContent="↺ точно? натисни ще раз";setTimeout(function(){if(btn.isConnected){delete btn.dataset.sure;btn.textContent="↺ почати все спочатку";}},3000);return false;}
+
+  function branch(b){
+    now.textContent=b.kick+" · "+b.title;document.title=b.title+" · "+B.title;
+    var h='<div class="chap"><div class="kick">'+esc(b.kick)+'</div><h1>'+esc(b.title)+'</h1><p class="dir" style="font-style:normal">'+esc(b.about)+'</p><ul class="toc">';
+    b.chapters.forEach(function(c){var r=st.read[key(b,c)],p=st.pos[key(b,c)];
+      h+='<li class="'+(r?"done":"")+'"><a href="#'+b.id+'/'+c.id+'"><span>'+esc(c.title)+(c.new&&!r?' <span class="new">● нове</span>':'')+'</span><span class="st">'+(r?"✓":p>.05?Math.round(p*100)+"%":"")+'</span></a></li>';});
+    h+='</ul>'+(b.tbc&&!B.krapka?'<div class="tbc"><b>Далі буде</b>'+esc(b.tbc)+'<div style="font-size:26px;margin-top:8px">🚲☂️</div></div>':'')+'<div class="nav"><a href="#"><small>←</small>Усі гілки</a>'+
+      '<a class="nx" href="#'+b.id+'/'+nextIn(b).id+'"><small>'+(doneIn(b)?"продовжити":"почати")+' →</small>'+esc(nextIn(b).title)+'</a></div></div>';
+    app.innerHTML=h;
+  }
+
+  var cur=null,restoreY=0,openedAt=0,dwellT=0;
+  function chapter(b,c){
+    var i=b.chapters.indexOf(c),pv=b.chapters[i-1],nx=b.chapters[i+1];
+    now.textContent=b.title+" · "+c.title;document.title=c.title+" · "+B.title;
+    st.last[b.id]=c.id;st.lastBranch=b.id;save();
+    var h='<article class="chap '+(b.kind==="verse"?"verse":"drama")+'"><div class="kick">'+esc(b.kick)+' · '+esc(b.title)+'</div><h1>'+esc(c.title)+'</h1>'+(window.VV_VERTEP?'<div class="vt-stage" id="vertep"></div>':'')+c.html+'</article>';
+    if(!nx&&b.tbc&&!B.krapka)h+='<div class="tbc"><b>Далі буде</b>'+esc(b.tbc)+'<div style="font-size:26px;margin-top:8px">🚲☂️</div></div>';
+    h+='<div class="nav">'+(pv?'<a href="#'+b.id+'/'+pv.id+'"><small>← назад</small>'+esc(pv.title)+'</a>':'<a href="#'+b.id+'"><small>← зміст</small>'+esc(b.title)+'</a>')+
+      (nx?'<a class="nx" href="#'+b.id+'/'+nx.id+'"><small>далі →</small>'+esc(nx.title)+'</a>':'<a class="nx" href="#"><small>кінець гілки →</small>Інші гілки</a>')+'</div>';
+    app.innerHTML=h;cur={b:b,c:c};try{var ve=document.getElementById("vertep");if(ve)VV_VERTEP.stage(ve,B,b,c);}catch(e){}try{[].forEach.call(app.querySelectorAll(".bal-stage"),function(x){window.VV_BAL&&VV_BAL(x);});}catch(e){}openedAt=Date.now();clearTimeout(dwellT);dwellT=setTimeout(tick,3100);
+    restoreY=st.pos[key(b,c)]||0;
+    requestAnimationFrame(function(){var hh=document.documentElement.scrollHeight-innerHeight;window.scrollTo(0,restoreY>0.02&&restoreY<.97?restoreY*hh:0);tick();});
+  }
+  function others(id){
+    if(id==="osoby"){now.textContent="Дійові особи";app.innerHTML='<div class="chap"><div class="kick">Додаток</div><h1>Дійові особи</h1><dl class="people">'+
+      B.people.map(function(p){return '<dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd>';}).join("")+'</dl><div class="nav"><a href="#"><small>←</small>Усі гілки</a><a class="nx" href="#kasting"><small>→</small>Кастинг</a></div></div>';}
+    else{now.textContent="Кастинг";app.innerHTML='<div class="chap"><div class="kick">Додаток</div><h1>Кастинг</h1><p class="note">неофіційний · у мріях Мінвайбкету · агентів ще не повідомлено</p><dl class="people">'+
+      B.casting.map(function(p){return '<dt>'+esc(p[0])+'</dt><dd><b style="color:var(--ivory)">'+esc(p[1])+'.</b> '+esc(p[2])+'</dd>';}).join("")+'</dl><div class="nav"><a href="#osoby"><small>←</small>Дійові особи</a><a class="nx" href="#"><small>→</small>Усі гілки</a></div></div>';}
+  }
+
+  function route(){
+    cur=null;var h=decodeURIComponent(location.hash.replace(/^#/,"")).split("/");
+    var b=br(h[0]);
+    if(h[0]==="osoby"||h[0]==="kasting")others(h[0]);
+    else if(b&&h[1]){var c=b.chapters.filter(function(x){return x.id===h[1];})[0];if(c){chapter(b,c);return;}branch(b);}
+    else if(b)branch(b);else home();
+    window.scrollTo(0,0);tick();
+  }
+  var tt=0;
+  function tick(){
+    var hh=document.documentElement.scrollHeight-innerHeight,y=hh>0?Math.max(0,Math.min(1,scrollY/hh)):1;
+    prog.style.width=(cur?y*100:0)+"%";
+    if(!cur)return;
+    var k=key(cur.b,cur.c);
+    if((y>=.97||hh<=8)&&Date.now()-openedAt>3000){if(!st.read[k]){st.read[k]=1;}}
+    st.pos[k]=y;clearTimeout(tt);tt=setTimeout(save,300);
+  }
+  addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);
+  addEventListener("hashchange",route);
+  addEventListener("pagehide",save);
+  /* "Вайбкет FM ↗" веде в застосунок; "↑ зміст" піднімає на рівень вище всередині читалки */
+  var up=document.getElementById("up");
+  function paintUp(){var h=location.hash.replace(/^#/,"").split("/");up.hidden=!h[0];up.href=h.length>1&&h[1]?"#"+h[0]:"#";up.textContent=h.length>1&&h[1]?"↑ зміст":"↑ усі гілки";}
+  addEventListener("hashchange",paintUp);paintUp();
+
+  document.addEventListener("keydown",function(e){
+    if(!cur||e.metaKey||e.ctrlKey||e.altKey||/input|textarea/i.test((e.target.tagName||"")))return;
+    var i=cur.b.chapters.indexOf(cur.c);
+    if(e.key==="ArrowRight"&&cur.b.chapters[i+1])location.hash=cur.b.id+"/"+cur.b.chapters[i+1].id;
+    if(e.key==="ArrowLeft"&&cur.b.chapters[i-1])location.hash=cur.b.id+"/"+cur.b.chapters[i-1].id;
+  });
+  try{SZ&&SZ.seen(B);}catch(e){}
+  route();
+  }
+  if("serviceWorker" in navigator&&location.protocol==="https:")try{navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
+})();
+</script>
+</body>
+</html>

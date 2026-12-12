@@ -1,0 +1,42 @@
+name: Синхронізація з Вайбкет FM
+
+# Нова сцена спершу з'являється на сторінці комедії у застосунку (rxvkbr/minvaibvet, komediia.html).
+# Цей робочий процес кожні 6 годин (або на кнопку Run workflow) переносить книгу звідти в book.json,
+# перебудовує стрічку komediia.xml і комітить, якщо щось змінилось. Текст той самий, формат той самий.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths: ["book.json", "tools/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: komediia-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Книга з застосунку
+        if: github.event_name != 'push'
+        run: node tools/sync.js
+      - name: Стрічка RSS
+        run: node tools/rss.js
+      - name: Коміт
+        run: |
+          git diff --quiet -- book.json komediia.xml && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add book.json komediia.xml
+          git commit -m "Комедія: синхронізація з Вайбкет FM"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
