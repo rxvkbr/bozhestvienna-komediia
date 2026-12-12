@@ -101,7 +101,7 @@ dl.people dt{font-weight:700;margin-top:14px}dl.people dd{margin:2px 0 0;color:v
 <body>
 <div class="prog" id="prog"></div>
 <div class="top">
-  <a class="pill" id="back" href="https://minvaibvet.pp.ua/komediia" target="_blank" rel="noopener">Вайбкет FM ↗</a>
+  <a class="pill" id="back" href="https://minvaibvet.pp.ua/" target="_blank" rel="noopener">Вайбкет FM ↗</a>
   <a class="pill" id="up" href="#" hidden>↑ зміст</a>
   <span class="now" id="now">Безкінечна читалка</span>
   <span class="fs"><button id="fsm" aria-label="Менший шрифт">A−</button><button id="fsp" aria-label="Більший шрифт">A+</button></span>
@@ -245,7 +245,7 @@ dl.people dt{font-weight:700;margin-top:14px}dl.people dd{margin:2px 0 0;color:v
   addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);
   addEventListener("hashchange",route);
   addEventListener("pagehide",save);
-  /* "Вайбкет FM ↗" веде в застосунок; "↑ зміст" піднімає на рівень вище всередині читалки */
+  /* "Вайбкет FM ↗" веде на головну Вайбкет FM (Ефір), а не на другу копію книжки; "↑ зміст" піднімає на рівень вище всередині читалки */
   var up=document.getElementById("up");
   function paintUp(){var h=location.hash.replace(/^#/,"").split("/");up.hidden=!h[0];up.href=h.length>1&&h[1]?"#"+h[0]:"#";up.textContent=h.length>1&&h[1]?"↑ зміст":"↑ усі гілки";}
   addEventListener("hashchange",paintUp);paintUp();
