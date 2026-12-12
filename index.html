@@ -27,6 +27,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top .now{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font:13px ui-monospace,"SF Mono",Menlo,monospace;color:var(--dim)}
 .prog{position:fixed;left:0;top:0;height:3px;z-index:6;background:linear-gradient(90deg,var(--gold),var(--coral));width:0;transition:width .15s}
 main{max-width:680px;margin:0 auto;padding:18px 20px calc(60px + env(safe-area-inset-bottom))}
+/* читалка: без бокової прокрутки на телефоні й з полями для тексту */
+[hidden]{display:none!important}
+html,body{max-width:100%;overflow-x:clip}
+.top .pill{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fs{flex:none}
+main{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));overflow-wrap:break-word}
 .cover{text-align:center;padding:26px 0 6px}
 .cover .kick{font:12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .cover h1{font-weight:700;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:14px 0 8px}
