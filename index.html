@@ -248,7 +248,7 @@ dl.people dt{font-weight:700;margin-top:14px}dl.people dd{margin:2px 0 0;color:v
   try{SZ&&SZ.seen(B);}catch(e){}
   route();
   }
-  if("serviceWorker" in navigator&&location.protocol==="https:")try{navigator.serviceWorker.register("sw.js");}catch(e){}
+  if("serviceWorker" in navigator&&location.protocol==="https:")try{navigator.serviceWorker.register("sw.js").catch(function(){});}catch(e){}
 })();
 </script>
 </body>
