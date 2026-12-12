@@ -1,0 +1,12 @@
+{
+  "name": "bozhestvienna-komediia",
+  "private": true,
+  "description": "Окрема читалка «Божествєнної комедії»: локальні перевірки в браузері (на твоєму комп'ютері, не в CI)",
+  "scripts": {
+    "sync": "node tools/sync.js && node tools/rss.js",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
