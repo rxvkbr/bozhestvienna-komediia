@@ -31,8 +31,10 @@ main{max-width:680px;margin:0 auto;padding:18px 20px calc(60px + env(safe-area-i
 [hidden]{display:none!important}
 html,body{max-width:100%;overflow-x:clip}
 .top .pill{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.fs{flex:none}
+.fs{flex:none;margin-left:auto}
 main{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));overflow-wrap:break-word}
+/* назва сцени в панелі стоїть по візуальному центру сторінки, коли їй вистачає місця */
+.top .now.mid{position:absolute;left:50%;top:calc(50% + env(safe-area-inset-top)/2);transform:translate(-50%,-50%);flex:none}
 .cover{text-align:center;padding:26px 0 6px}
 .cover .kick{font:12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .cover h1{font-weight:700;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:14px 0 8px}
@@ -247,6 +249,10 @@ dl.people dt{font-weight:700;margin-top:14px}dl.people dd{margin:2px 0 0;color:v
   var up=document.getElementById("up");
   function paintUp(){var h=location.hash.replace(/^#/,"").split("/");up.hidden=!h[0];up.href=h.length>1&&h[1]?"#"+h[0]:"#";up.textContent=h.length>1&&h[1]?"↑ зміст":"↑ усі гілки";}
   addEventListener("hashchange",paintUp);paintUp();
+  /* назва по центру екрана, а не між кнопками; якщо місця замало, стає між ними, як раніше */
+  var topBar=document.querySelector(".top"),backPill=document.getElementById("back"),fsBox=document.querySelector(".top .fs");
+  function fitTop(){now.classList.remove("mid");now.style.maxWidth="";var r=topBar.getBoundingClientRect(),l=(up.hidden?backPill:up).getBoundingClientRect().right-r.left,rt=r.right-fsBox.getBoundingClientRect().left,room=Math.floor(r.width-2*(Math.max(l,rt)+10));if(room>=90){now.classList.add("mid");now.style.maxWidth=room+"px";}}
+  addEventListener("hashchange",fitTop);addEventListener("resize",fitTop);fitTop();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTop);
 
   document.addEventListener("keydown",function(e){
     if(!cur||e.metaKey||e.ctrlKey||e.altKey||/input|textarea/i.test((e.target.tagName||"")))return;
