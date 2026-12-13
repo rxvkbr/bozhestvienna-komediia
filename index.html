@@ -35,6 +35,9 @@ html,body{max-width:100%;overflow-x:clip}
 main{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right));overflow-wrap:break-word}
 /* назва сцени в панелі стоїть по візуальному центру сторінки, коли їй вистачає місця */
 .top .now.mid{position:absolute;left:50%;top:calc(50% + env(safe-area-inset-top)/2);transform:translate(-50%,-50%);flex:none}
+/* вбудовані браузери застосунків (X та ін.) віддають у safe-area-inset-top ще й висоту власної панелі, і над кнопками лишалася порожня смуга. Беремо не більше висоти найвищого рядка стану iPhone; у Safari відступ і так 0 */
+.top{--sat:min(env(safe-area-inset-top,0px),62px);padding-top:calc(8px + var(--sat))}
+.top .now.mid{top:calc(50% + var(--sat)/2)}
 .cover{text-align:center;padding:26px 0 6px}
 .cover .kick{font:12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .cover h1{font-weight:700;font-size:clamp(28px,6vw,42px);line-height:1.12;margin:14px 0 8px}
