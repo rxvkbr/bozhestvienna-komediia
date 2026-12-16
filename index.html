@@ -63,6 +63,13 @@ h2.sect{font:12px ui-monospace,monospace;letter-spacing:.16em;text-transform:upp
 .toc a{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;text-decoration:none;color:var(--ivory)}
 .toc .st{font:12px ui-monospace,monospace;color:var(--dim);white-space:nowrap}
 .toc .done .st{color:var(--gold)}
+.toc li.act{border-top:1px solid var(--edge);margin-top:10px}
+.toc li.act a{padding:18px 2px 16px;align-items:center}
+.toc .act .ttl{display:flex;flex-direction:column;gap:5px}
+.toc .act .num{font:600 11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.toc .act .nm{font-size:1.22em;font-weight:600;line-height:1.25}
+.toc li.act+li:not(.act){border-top-color:#ffffff0a}
+.toc li.minor a{padding:8px 2px 8px 14px;font-size:.92em;color:#efe6d2c4}
 .chap .kick{font:12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:10px}
 .chap h1{font-size:clamp(24px,5vw,32px);line-height:1.2;margin:6px 0 22px}
 .verse p{white-space:pre-line;margin:0 0 1.1em}
@@ -202,9 +209,13 @@ dl.people dt{font-weight:700;margin-top:14px}dl.people dd{margin:2px 0 0;color:v
 
   function branch(b){
     now.textContent=b.kick+" · "+b.title;document.title=b.title+" · "+B.title;
+    var ak=b.kind==="drama"&&b.chapters.some(function(c){return /^(Дія|Фінал)/.test(c.title);});
     var h='<div class="chap"><div class="kick">'+esc(b.kick)+'</div><h1>'+esc(b.title)+'</h1><p class="dir" style="font-style:normal">'+esc(b.about)+'</p><ul class="toc">';
     b.chapters.forEach(function(c){var r=st.read[key(b,c)],p=st.pos[key(b,c)];
-      h+='<li class="'+(r?"done":"")+'"><a href="#'+b.id+'/'+c.id+'"><span>'+esc(c.title)+(c.new&&!r?' <span class="new">● нове</span>':'')+'</span><span class="st">'+(r?"✓":p>.05?Math.round(p*100)+"%":"")+'</span></a></li>';});
+      var nw=c.new&&!r?' <span class="new">● нове</span>':'',am=ak&&/^(Дія|Фінал)/.test(c.title)?c.title.match(/^([^.,«]+)[.,]\s*(.+)$/):null,
+        ttl=am?'<span class="ttl"><span class="num">'+esc(am[1])+'</span><span class="nm">'+esc(am[2])+nw+'</span></span>':ak&&/^(Дія|Фінал)/.test(c.title)?'<span class="ttl"><span class="nm">'+esc(c.title)+nw+'</span></span>':'<span>'+esc(c.title)+nw+'</span>',
+        cls=(r?"done ":"")+(!ak?"":/^(Дія|Фінал)/.test(c.title)?"act":"minor");
+      h+='<li class="'+cls.trim()+'"><a href="#'+b.id+'/'+c.id+'">'+ttl+'<span class="st">'+(r?"✓":p>.05?Math.round(p*100)+"%":"")+'</span></a></li>';});
     h+='</ul>'+(b.tbc&&!B.krapka?'<div class="tbc"><b>Далі буде</b>'+esc(b.tbc)+'<div style="font-size:26px;margin-top:8px">🚲☂️</div></div>':'')+'<div class="nav"><a href="#"><small>←</small>Усі гілки</a>'+
       '<a class="nx" href="#'+b.id+'/'+nextIn(b).id+'"><small>'+(doneIn(b)?"продовжити":"почати")+' →</small>'+esc(nextIn(b).title)+'</a></div></div>';
     app.innerHTML=h;
