@@ -818,6 +818,8 @@
   function kicker(c){var i=cut(c.title);return i>0?c.title.slice(0,i):"";}
   function wrap(s,n,max){var w=s.split(" "),out=[],cur="";w.forEach(function(x){if((cur+" "+x).trim().length>n&&cur){out.push(cur);cur=x;}else cur=(cur+" "+x).trim();});if(cur)out.push(cur);
     if(out.length>max){out=out.slice(0,max-1).concat([out.slice(max-1).join(" ")]);var l=out[max-1];if(l.length>n+2){var cut=l.slice(0,n+1),sp=cut.lastIndexOf(" ");out[max-1]=(sp>n/2?cut.slice(0,sp):l.slice(0,n)).replace(/[\s,.;:]+$/,"")+"…";}}return out;}
+  /* a long kicker breaks after its comma when both halves fit (Дія перша, / вона ж остання) */
+  function kwrap(k){var i=k.indexOf(", ");return k.length>16&&i>0&&i<16&&k.length-i-2<=16?[k.slice(0,i+1),k.slice(i+2)]:wrap(k,16,2);}
   /* no label runs wider than its column (100 of the map's 360): a line that would is squeezed to fit, so it never reaches the next point or the edge */
   function fit(ch,l){return l.length*ch>100?' textLength="100" lengthAdjust="spacingAndGlyphs"':"";}
   function point(b,c,x,y,inf,lbl){
@@ -827,7 +829,7 @@
     if(inf.next)h+='<circle class="pulse" cx="'+x+'" cy="'+y+'" r="12"/>';
     h+='<circle class="'+cls+'" cx="'+x+'" cy="'+y+'" r="8"/>';
     if(inf.fresh&&!inf.read)h+='<text class="nw" x="'+x+'" y="'+(y-13)+'" text-anchor="middle">● нове</text>';
-    if(lbl!==false){var k=kicker(c),ks=k?wrap(k,16,2):[],ls=wrap(short(c),15,4-ks.length),cy=y+20;
+    if(lbl!==false){var k=kicker(c),ks=k?kwrap(k):[],ls=wrap(short(c),15,4-ks.length),cy=y+20;
       ks.forEach(function(l){h+='<text class="st" x="'+x+'" y="'+cy+'" text-anchor="middle"'+fit(6.6,l)+'>'+esc(l)+'</text>';cy+=11;});
       cy+=ks.length?1:4;
       ls.forEach(function(l){h+='<text class="lb" x="'+x+'" y="'+cy+'" text-anchor="middle"'+fit(6.4,l)+'>'+esc(l)+'</text>';cy+=12;});}
